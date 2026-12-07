@@ -235,7 +235,7 @@ function record(q, r) {
   const sc = scoreQ(q, r);
   const a = S.answers[q.id] || { n: 0, c: 0 };
   a.n++; if (sc.correct) a.c++;
-  a.last = sc.correct; a.lastPct = sc.earned / sc.max; a.at = Date.now();
+  a.last = sc.correct; a.lastPct = sc.earned / sc.max; a.at = Date.now(); a.src = SES ? SES.kind : undefined;
   S.answers[q.id] = a;
   return sc;
 }
@@ -502,7 +502,7 @@ const PHASE = {
 };
 function caseComplete(id) { const qs = QS.filter(q => q.caseId === id); return qs.length > 0 && qs.every(q => S.answers[q.id]); }
 /* 'pq:<cat>:<date>:<n>' = at least n questions in that category answered on that date (ticks the practice task by itself) */
-function practicedOn(cid, date) { return Object.keys(S.answers).filter(id => QMAP[id] && QMAP[id].cat === cid && !QMAP[id].caseId && S.answers[id].at && dstr(new Date(S.answers[id].at)) === date).length; }
+function practicedOn(cid, date) { return Object.keys(S.answers).filter(id => QMAP[id] && QMAP[id].cat === cid && !QMAP[id].caseId && S.answers[id].src !== 'lesson' && S.answers[id].at && dstr(new Date(S.answers[id].at)) === date).length; }
 function autoDone(k) {
   if (S.read[k]) return true;
   if (k.startsWith('case:')) return caseComplete(k.slice(5));
@@ -874,7 +874,7 @@ routes.results = function () {
   const full = ids.filter(x => SES.scores[x].correct).length;
   const byCat = {}; ids.forEach(x => { const c = QMAP[x].cat; byCat[c] = byCat[c] || { e: 0, m: 0 }; byCat[c].e += SES.scores[x].earned; byCat[c].m += SES.scores[x].max; });
   const p = pct(earned, max);
-  main.innerHTML = `<div class="head"><div><h1>Results</h1><div class="muted">${SES.kind === 'case' ? 'Case study' : SES.mode === 'exam' ? 'NCLEX-style exam' : SES.mode === 'test' ? 'Timed test' : 'Tutor session'} · ${ids.length} question${ids.length === 1 ? '' : 's'} · ${Math.max(1, Math.round(((SES.ended || Date.now()) - SES.started) / 60000))} min${SES.past ? ` · taken ${new Date(SES.ended).toLocaleDateString(undefined, { month: "short", day: "numeric" })} (review only)` : ""}</div></div>
+  main.innerHTML = `<div class="head"><div><h1>Results</h1><div class="muted">${SES.kind === 'case' ? 'Case study' : SES.kind === 'lesson' ? 'Lesson quiz' : SES.mode === 'exam' ? 'NCLEX-style exam' : SES.mode === 'test' ? 'Timed test' : 'Tutor session'} · ${ids.length} question${ids.length === 1 ? '' : 's'} · ${Math.max(1, Math.round(((SES.ended || Date.now()) - SES.started) / 60000))} min${SES.past ? ` · taken ${new Date(SES.ended).toLocaleDateString(undefined, { month: "short", day: "numeric" })} (review only)` : ""}</div></div>
     <div class="row"><a class="btn" href="#practice">New session</a><a class="btn" href="#mistakes">Mistakes</a></div></div>
   <div class="grid g3">
     <div class="card stat"><div class="v" style="color:${p >= 70 ? 'var(--good)' : p >= 55 ? 'var(--warn)' : 'var(--bad)'}">${p}%</div><div class="l">Score with NGN partial credit (${earned}/${max} points)</div></div>
@@ -1124,7 +1124,7 @@ function readingView(kind, items, title, sub, id) {
   document.getElementById('mark').onclick = () => { S.read[key] = !S.read[key]; save(); route(); };
   enhanceLesson(main);
   { const toc = main.querySelector('.toc'), act = toc && toc.querySelector('a.active'); if (act && toc.scrollHeight > toc.clientHeight + 4) toc.scrollTop = Math.max(0, act.offsetTop - toc.offsetTop - 60); }
-  const lp = document.getElementById('lp'); if (lp) lp.onclick = () => startSession(shuffle(linked.filter(q => !q.caseId)).map(q => q.id), 'tutor', 'practice');
+  const lp = document.getElementById('lp'); if (lp) lp.onclick = () => startSession(shuffle(linked.filter(q => !q.caseId)).map(q => q.id), 'tutor', 'lesson');
 }
 routes.notes = id => readingView('notes', NOTES, 'Lessons', 'Complete content review by Client Needs category, with diagrams, memory tricks, and practice questions.', id);
 
@@ -1212,7 +1212,7 @@ routes.progress = function () {
     return `<div class="li"><div class="grow"><div class="row"><b>${esc(c.name)}</b><span class="muted small">${c.range} of exam</span><span class="spacer"></span><span class="small muted">${st.answered}/${st.total} done</span></div>
       <div class="bar ${v == null ? '' : v >= 70 ? 'good' : v >= 55 ? 'warn' : 'bad'}"><i style="width:${v || 0}%"></i></div></div><b style="width:48px;text-align:right">${v == null ? '–' : v + '%'}</b></div>`;
   }).join('')}<p class="small muted">Green 70%+ · Yellow 55–69% · Red below 55%. Aim for green in every area, and work hardest on the red areas.</p></div>
-  <div class="card"><h2>Recent sessions</h2>${hist.length ? `<table class="tbl"><tr><th>Date</th><th>Type</th><th>Questions</th><th>Score</th><th>Time</th><th></th></tr>${hist.map((h, hi) => `<tr><td>${new Date(h.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</td><td>${h.kind === 'case' ? 'Case study' : h.mode === 'exam' ? 'NCLEX-style exam' : h.mode === 'test' ? 'Timed test' : 'Tutor'}</td><td>${h.n}</td><td>${pct(h.earned, h.max)}%</td><td>${h.mins} min</td><td>${h.ids ? `<button class="btn sm" data-ph="${S.history.length - 1 - hi}">Review</button>` : ''}</td></tr>`).join('')}</table><p class="small muted">Tap <b>Review</b> to reopen a past session and read every question with your answer and the rationale.</p>` : '<div class="empty">No sessions yet.</div>'}</div>`;
+  <div class="card"><h2>Recent sessions</h2>${hist.length ? `<table class="tbl"><tr><th>Date</th><th>Type</th><th>Questions</th><th>Score</th><th>Time</th><th></th></tr>${hist.map((h, hi) => `<tr><td>${new Date(h.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</td><td>${h.kind === 'case' ? 'Case study' : h.kind === 'lesson' ? 'Lesson quiz' : h.mode === 'exam' ? 'NCLEX-style exam' : h.mode === 'test' ? 'Timed test' : 'Tutor'}</td><td>${h.n}</td><td>${pct(h.earned, h.max)}%</td><td>${h.mins} min</td><td>${h.ids ? `<button class="btn sm" data-ph="${S.history.length - 1 - hi}">Review</button>` : ''}</td></tr>`).join('')}</table><p class="small muted">Tap <b>Review</b> to reopen a past session and read every question with your answer and the rationale.</p>` : '<div class="empty">No sessions yet.</div>'}</div>`;
   main.querySelectorAll("[data-ph]").forEach(b => b.onclick = () => reviewPast(S.history[+b.dataset.ph]));
 };
 
