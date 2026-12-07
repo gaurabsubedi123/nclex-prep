@@ -96,11 +96,11 @@ function mergeStates(a, b) {
     if (k === '_mt') return;
     if (k === 'answers') {
       const o = Object.assign({}, b.answers || {});
-      Object.entries(a.answers || {}).forEach(([id, v]) => { const w = o[id]; if (!w || (v.at || 0) > (w.at || 0)) o[id] = v; });
+      Object.entries(a.answers || {}).forEach(([id, v]) => { const w = o[id]; if (!w || (v.at || 0) >= (w.at || 0)) o[id] = v; });
       out[k] = o;
     } else if (k === 'history') {
       const seen = new Set();
-      out[k] = [...(b.history || []), ...(a.history || [])].filter(h => { const key = h.at + ':' + h.n + ':' + h.kind; if (seen.has(key)) return false; seen.add(key); return true; }).sort((x, y) => x.at - y.at);
+      out[k] = [...(a.history || []), ...(b.history || [])].filter(h => { const key = h.at + ':' + h.n; if (seen.has(key)) return false; seen.add(key); return true; }).sort((x, y) => x.at - y.at);
     } else { const useA = (am[k] || 0) > (bm[k] || 0), src = useA ? a : b, oth = useA ? b : a, sm = useA ? am : bm; if (k in src) out[k] = src[k]; else if (!sm[k]) out[k] = oth[k]; /* else: removed on the newer side, so it stays removed */ }
     mt[k] = Math.max(am[k] || 0, bm[k] || 0);
   });
@@ -1289,7 +1289,9 @@ routes.settings = function () {
   };
   document.getElementById('im').onchange = e => {
     const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
-    rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d.settings || !d.answers) throw new Error('Not an NCLEX Prep backup'); if (confirm('Replace current progress with this backup?')) { localStorage.setItem(STORE, JSON.stringify(d)); S = load(); route(); } } catch (err) { alert('Could not import: ' + err.message); } };
+    rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d.settings || !d.answers) throw new Error('Not an NCLEX Prep backup'); if (confirm('Replace current progress with this backup?')) { localStorage.setItem(STORE, JSON.stringify(d)); S = load();
+          // an import is the newest change to every part, so sync sends it to the other devices instead of merging older parts back in
+          const now = Date.now(); S._mt = {}; Object.keys(S).forEach(k => { if (k !== '_mt') S._mt[k] = now; }); stampKeys(true); save(); route(); } } catch (err) { alert('Could not import: ' + err.message); } };
     rd.readAsText(f);
   };
   document.getElementById('rs').onclick = () => { if (confirm('Delete ALL progress? This cannot be undone.') && confirm('Are you sure?')) { const u = S._user; localStorage.removeItem(STORE); S = defaults(); if (u) S._user = u; S._resetAt = Date.now(); save(); go('#dashboard'); if (syncCfg()) syncNow(); } };
