@@ -295,9 +295,21 @@ function buildPlan() {
   let start = S.planStart || dstr();
   if (daysBetween(start, exam) < 0) return [];
   // smooth weighted round-robin over categories, weighted by priority
-  const weights = CATS.map(c => ({ id: c.id, w: Math.round(1 + 4 * priority(c.id)) , cur: 0 }));
+  // weights use scores as they were at the start of today, so today's practice reshapes tomorrow, not today
+  const midnight = new Date(new Date().setHours(0, 0, 0, 0)).getTime(), keepA = S.answers, keepQ = S.qb;
+  S.answers = {}; Object.keys(keepA).forEach(id => { if (!(keepA[id].at >= midnight)) S.answers[id] = keepA[id]; });
+  S.qb = (keepQ || []).filter(e => e.date < dstr());
+  let weights; try { weights = CATS.map(c => ({ id: c.id, w: Math.round(1 + 4 * priority(c.id)) , cur: 0 })); } finally { S.answers = keepA; S.qb = keepQ; }
   const total = weights.reduce((a, b) => a + b.w, 0);
-  const nextFocus = () => { weights.forEach(x => (x.cur += x.w)); const best = weights.reduce((a, b) => (b.cur > a.cur ? b : a)); best.cur -= total; return best.id; };
+  // A day's focus is frozen in S.focusLog once the day has started (or anything on it is ticked), so scoring
+  // well on today's practice never swaps today's focus area mid-day. Later days still adapt to scores.
+  const flog = S.focusLog = S.focusLog || {}, td = dstr();
+  Object.keys(flog).forEach(d => { if (d < start) delete flog[d]; });
+  const nextFocus = d => { weights.forEach(x => (x.cur += x.w));
+    const locked = d <= td || Object.values(S.done[d] || {}).some(Boolean);
+    const best = (locked && flog[d] && weights.find(x => x.id === flog[d])) || weights.reduce((a, b) => (b.cur > a.cur ? b : a));
+    best.cur -= total; if (locked && flog[d] !== best.id) { flog[d] = best.id; focusChanged = true; } return best.id; };
+  let focusChanged = false;
 
   // pass 1: the skeleton (phase, focus, question-bank availability) for every day
   const days = []; let buildIdx = 0;
@@ -309,7 +321,7 @@ function buildPlan() {
     else if (left <= 7) phase = 'final';
     else if (left <= 21) phase = 'sim';
     else phase = (buildIdx++ % 7 === 6) ? 'review' : 'build';
-    const focus = phase === 'build' || phase === 'sim' ? nextFocus() : null;
+    const focus = phase === 'build' || phase === 'sim' ? nextFocus(d) : null;
     days.push({ date: d, left, phase, focus, qb: !!S.qbStart && d >= S.qbStart, full: phase === 'sim' && [21, 14, 9].includes(left), tasks: [] });
   }
 
@@ -332,7 +344,7 @@ function buildPlan() {
     if (d >= start || ticked) used.add(id); else if (d < start) log[d] = log[d].filter(x => x !== id);
   }));
   CATS.forEach(c => { queue[c.id] = queue[c.id].filter(id => { if (used.has(id)) { doneC[c.id]++; return false; } return true; }); });
-  let logChanged = false;
+  let logChanged = focusChanged;
   // a day is locked once it is today/past, or as soon as anything on it is ticked (working ahead)
   const frozen = x => x.date <= today || Object.values(S.done[x.date] || {}).some(Boolean);
   let cum = 0, given = 0, frac = 1;
@@ -412,9 +424,9 @@ function buildPlan() {
         ...lessonTasks(x),
         ...(qb ? [
           { id: 'q', t: `Question bank: 60 questions in tutor mode on ${fc.name}. Read EVERY rationale, then log your score.`, href: '#qbank' },
-          { id: 'app', t: `App: 15 questions on ${fc.name} (missed and new questions come first)`, href: `#practice/${x.focus}/15/tutor` }
+          { id: 'app', t: `App: 15 questions on ${fc.name} (missed and new questions come first)`, href: `#practice/${x.focus}/15/tutor`, auto: `pq:${x.focus}:${x.date}:15` }
         ] : [
-          { id: 'q', t: `Practice: 30 questions on ${fc.name}, tutor mode (new questions come first). Read EVERY rationale, even on the ones you get right.`, href: `#practice/${x.focus}/30/tutor` }
+          { id: 'q', t: `Practice: 30 questions on ${fc.name}, tutor mode (new questions come first). Read EVERY rationale, even on the ones you get right.`, href: `#practice/${x.focus}/30/tutor`, auto: `pq:${x.focus}:${x.date}:30` }
         ]),
         { id: 'cards', t: 'Flashcards: today’s reviews + new cards (about 20 min)', href: '#cards' },
         { id: 'mist', t: 'Mistakes: rewrite 5 missed questions as rules in your own words', href: '#mistakes' },
@@ -481,7 +493,14 @@ const PHASE = {
   final: { l: 'Final review', c: 'good' }, rest: { l: 'Rest day', c: 'gray' }, exam: { l: 'EXAM DAY', c: 'bad' }
 };
 function caseComplete(id) { const qs = QS.filter(q => q.caseId === id); return qs.length > 0 && qs.every(q => S.answers[q.id]); }
-function autoDone(k) { return !!(S.read[k] || (k.startsWith('case:') && caseComplete(k.slice(5)))); }
+/* 'pq:<cat>:<date>:<n>' = at least n questions in that category answered on that date (ticks the practice task by itself) */
+function practicedOn(cid, date) { return Object.keys(S.answers).filter(id => QMAP[id] && QMAP[id].cat === cid && !QMAP[id].caseId && S.answers[id].at && dstr(new Date(S.answers[id].at)) === date).length; }
+function autoDone(k) {
+  if (S.read[k]) return true;
+  if (k.startsWith('case:')) return caseComplete(k.slice(5));
+  if (k.startsWith('pq:')) { const [, cid, date, n] = k.split(':'); return practicedOn(cid, date) >= +n; }
+  return false;
+}
 function taskDone(day, t) { return !!((S.done[day.date] || {})[t.id] || (t.auto && autoDone(t.auto))); }
 function dayDone(day) { return day.tasks.every(t => taskDone(day, t)); }
 function taskHTML(day, editable) {
