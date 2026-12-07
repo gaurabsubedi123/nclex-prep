@@ -390,3 +390,14 @@ abbr.gl { text-decoration: underline dotted; text-underline-offset: 2px; cursor:
   .bow .slot { min-height: 0; }
   .qhead { flex-wrap: wrap; gap: 6px; }
 }
+
+/* ---------- flashcard status ---------- */
+.bar.stack { display: flex; }
+.bar.stack > i { display: inline-block; border-radius: 0; }
+.bar.stack > i.m { background: var(--good); }
+.bar.stack > i.l { background: var(--warn); }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--bg); color: var(--muted, #667); border: 1px solid var(--line); white-space: nowrap; }
+.pill.good-t { color: var(--good); border-color: var(--good); }
+.pill.warn-t { color: var(--warn); border-color: var(--warn); }
+details.li > summary { list-style: none; }
+details.li > summary::-webkit-details-marker { display: none; }

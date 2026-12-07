@@ -71,9 +71,25 @@ async function gh(path, token, opts) {
   if (!r.ok) throw new Error('GitHub error ' + r.status);
   return r.status === 204 ? null : r.json();
 }
+function sinceReset(s, t) {
+  // After "Reset everything" on any device, drop the other copy's progress from before that moment.
+  const m = s._mt || {}, o = { _mt: {} };
+  Object.keys(s).forEach(k => {
+    if (k === '_mt') return;
+    if (k === 'answers') { o.answers = {}; Object.entries(s.answers || {}).forEach(([id, v]) => { if ((v.at || 0) > t) o.answers[id] = v; }); }
+    else if (k === 'history') o.history = (s.history || []).filter(h => (h.at || 0) > t);
+    else if ((m[k] || 0) > t) o[k] = s[k];
+    else return;
+    o._mt[k] = m[k] || 0;
+  });
+  return o;
+}
 function mergeStates(a, b) {
   // a = this device, b = the copy saved on GitHub. For each part, the one changed more recently wins (a tie goes to
   // GitHub's copy, so a brand-new device never overwrites real progress); answers and history are combined.
+  const ra = a._resetAt || 0, rb = b._resetAt || 0;
+  if (ra > rb) b = Object.assign(sinceReset(b, ra), { _resetAt: ra });
+  else if (rb > ra) a = Object.assign(sinceReset(a, rb), { _resetAt: rb });
   const out = {}, mt = {}, am = a._mt || {}, bm = b._mt || {};
   new Set([...Object.keys(a), ...Object.keys(b)]).forEach(k => {
     if (k === '_mt') return;
@@ -757,9 +773,9 @@ routes.session = function () {
   const id = SES.ids[SES.i], q = QMAP[id], r = SES.resp[id];
   const locked = !!SES.locked[id];
   const test = SES.mode === 'test' && !SES.finished;
-  const c = SES.caseId && CASES.find(x => x.id === SES.caseId);
+  const c = SES.caseId && CASES.find(x => x.id === SES.caseId) || null;
   main.innerHTML = `<div class="qwrap">
-    <div class="qhead"><b>${SES.kind === 'case' ? esc(c.title) + ' · ' : ''}Question ${SES.i + 1} of ${SES.ids.length}</b>
+    <div class="qhead"><b>${c ? esc(c.title) + ' · ' : ''}Question ${SES.i + 1} of ${SES.ids.length}</b>
       <span class="tag">${esc(cat(q.cat).short)}</span><span class="tag gray">${TYPE_LABEL[q.type]}</span>${q.topic ? `<span class="tag gray">${esc(q.topic)}</span>` : ''}
       <span class="spacer"></span>${test ? `<span class="timer" id="timer"></span>` : ''}
       <button class="btn sm" id="flag">${S.flags[id] ? '🚩 Flagged' : '⚐ Flag'}</button>
@@ -816,7 +832,7 @@ function finish() {
   if (!SES.ids.length) { SES = null; return go('#practice'); }
   SES.finished = true; SES.i = 0;
   const earned = SES.ids.reduce((a, x) => a + SES.scores[x].earned, 0), max = SES.ids.reduce((a, x) => a + SES.scores[x].max, 0);
-  S.history.push({ at: Date.now(), kind: SES.kind, mode: SES.mode, n: SES.ids.length, correct: SES.ids.filter(x => SES.scores[x].correct).length, earned, max, mins: Math.round((Date.now() - SES.started) / 60000) });
+  S.history.push({ at: Date.now(), kind: SES.kind, mode: SES.mode, caseId: SES.caseId, ids: SES.ids.slice(), resp: SES.ids.reduce((o, x) => (o[x] = SES.resp[x], o), {}), n: SES.ids.length, correct: SES.ids.filter(x => SES.scores[x].correct).length, earned, max, mins: Math.round((Date.now() - SES.started) / 60000) });
   save(); go('#results');
 }
 function caseBox(c, q) {
@@ -830,7 +846,7 @@ routes.results = function () {
   const full = ids.filter(x => SES.scores[x].correct).length;
   const byCat = {}; ids.forEach(x => { const c = QMAP[x].cat; byCat[c] = byCat[c] || { e: 0, m: 0 }; byCat[c].e += SES.scores[x].earned; byCat[c].m += SES.scores[x].max; });
   const p = pct(earned, max);
-  main.innerHTML = `<div class="head"><div><h1>Results</h1><div class="muted">${SES.kind === 'case' ? 'Case study' : SES.mode === 'exam' ? 'NCLEX-style exam' : SES.mode === 'test' ? 'Timed test' : 'Tutor session'} · ${ids.length} question${ids.length === 1 ? '' : 's'} · ${Math.max(1, Math.round((Date.now() - SES.started) / 60000))} min</div></div>
+  main.innerHTML = `<div class="head"><div><h1>Results</h1><div class="muted">${SES.kind === 'case' ? 'Case study' : SES.mode === 'exam' ? 'NCLEX-style exam' : SES.mode === 'test' ? 'Timed test' : 'Tutor session'} · ${ids.length} question${ids.length === 1 ? '' : 's'} · ${Math.max(1, Math.round(((SES.ended || Date.now()) - SES.started) / 60000))} min${SES.past ? ` · taken ${new Date(SES.ended).toLocaleDateString(undefined, { month: "short", day: "numeric" })} (review only)` : ""}</div></div>
     <div class="row"><a class="btn" href="#practice">New session</a><a class="btn" href="#mistakes">Mistakes</a></div></div>
   <div class="grid g3">
     <div class="card stat"><div class="v" style="color:${p >= 70 ? 'var(--good)' : p >= 55 ? 'var(--warn)' : 'var(--bad)'}">${p}%</div><div class="l">Score with NGN partial credit (${earned}/${max} points)</div></div>
@@ -918,9 +934,10 @@ routes.cases = function (focusId) {
     const qs = QS.filter(q => q.caseId === c.id); const done = qs.filter(q => S.answers[q.id]).length;
     const sc = done ? Math.round(qs.reduce((a, q) => a + (S.answers[q.id] ? S.answers[q.id].lastPct : 0), 0) / qs.length * 100) : null;
     return `<div class="card"><h2>${esc(c.title)}</h2><div class="muted small">${esc(c.subtitle)} · ${qs.length} questions</div>
-      <div class="row" style="margin-top:14px"><button class="btn primary" data-c="${c.id}">${done ? 'Retake case' : 'Start case'}</button>${sc != null ? `<span class="tag ${sc >= 70 ? 'good' : 'warn'}">Last score ${sc}%</span>` : ''}</div></div>`;
+      <div class="row" style="margin-top:14px"><button class="btn primary" data-c="${c.id}">${done ? 'Retake case' : 'Start case'}</button>${lastCaseRun(c.id) ? `<button class="btn" data-cr="${c.id}">Review my answers</button>` : ''}${sc != null ? `<span class="tag ${sc >= 70 ? 'good' : 'warn'}">Last score ${sc}%</span>` : ''}</div></div>`;
   }).join('')}</div>
   <div class="card small"><b>The 6 steps:</b> Recognize cues → Analyze cues → Prioritize hypotheses → Generate solutions → Take action → Evaluate outcomes. <a href="#strategy/cjmm">Read the lesson</a></div>`;
+  main.querySelectorAll('[data-cr]').forEach(b => b.onclick = () => reviewPast(lastCaseRun(b.dataset.cr)));
   main.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
     const ids = QS.filter(q => q.caseId === b.dataset.c).sort((a, z2) => a.step - z2.step).map(q => q.id);
     startSession(ids, 'tutor', 'case', b.dataset.c);
@@ -953,6 +970,7 @@ function dueInfo(deck) {
   const news = fresh.slice(0, newLeftToday());
   return { reviews, news, unseen: fresh.length, all: reviews.concat(news) };
 }
+function cardStatus(c) { const st = S.cards[c.id]; return !st ? 0 : st.box >= 3 ? 2 : 1; }
 function dueCards(deck) { return dueInfo(deck).all; }
 routes.cards = function () {
   const decks = [...new Set(CARDS.map(c => c.deck))];
@@ -964,10 +982,27 @@ routes.cards = function () {
     <div class="card"><p style="margin-top:0"><b>Today:</b> ${di.reviews.length} review${di.reviews.length === 1 ? '' : 's'} due + ${di.news.length} new card${di.news.length === 1 ? '' : 's'}${deck === 'all' ? '' : ' in this deck'}. <span class="muted small">Up to ${NEW_PER_DAY()} new cards unlock each day (change it in Settings), so the number goes down as you study instead of showing the whole deck. ${da.unseen} cards not seen yet.</span></p>
     <label class="field"><span>Deck</span><select id="deck"><option value="all">All decks (${da.all.length} due today)</option>${decks.map(d => `<option value="${esc(d)}" ${deck === d ? 'selected' : ''}>${esc(d)} (${dueCards(d).length} due / ${CARDS.filter(c => c.deck === d).length})</option>`).join('')}</select></label>
     <button class="btn primary" id="go">Study today’s cards</button> <button class="btn" id="cram">Cram whole deck</button></div>
-    <div class="card"><h2>Mastery</h2>${decks.map(d => { const cs = CARDS.filter(c => c.deck === d); const m = cs.filter(c => S.cards[c.id] && S.cards[c.id].box >= 3).length; return `<div class="li"><div class="grow">${esc(d)}<div class="bar good"><i style="width:${pct(m, cs.length)}%"></i></div></div><span class="small muted">${m}/${cs.length} mastered</span></div>`; }).join('')}</div>`;
+    <div class="card"><h2>My cards by deck</h2>
+    <p class="muted small" style="margin-top:0"><b>Learning</b> = studied, still coming back soon. <b>Mastered</b> = you got it right on spaced reviews over several days (it now comes back after a week or more). A card can’t be mastered on the first day; that is how spaced repetition works. Tap a deck to see every card and its status.</p>
+    ${decks.map(d => { const cs = CARDS.filter(c => c.deck === d); const m = cs.filter(c => cardStatus(c) === 2).length, l = cs.filter(c => cardStatus(c) === 1).length; return `<div class="li" data-dl="${esc(d)}" style="cursor:pointer"><div class="grow">${esc(d)}<div class="bar stack"><i class="m" style="width:${pct(m, cs.length)}%"></i><i class="l" style="width:${pct(l, cs.length)}%"></i></div></div><span class="small muted" style="text-align:right">${m} mastered · ${l} learning · ${cs.length - m - l} not seen <span aria-hidden="true">›</span></span></div>`; }).join('')}</div>`;
+    main.querySelectorAll('[data-dl]').forEach(r => r.onclick = () => deckList(r.dataset.dl));
     document.getElementById('deck').onchange = e => { deck = e.target.value; setup(); };
     document.getElementById('go').onclick = () => { queue = shuffle(dueCards(deck)); start(); };
     document.getElementById('cram').onclick = () => { queue = shuffle(CARDS.filter(c => deck === 'all' || c.deck === deck)); start(); };
+  }
+  function deckList(d, filt) {
+    filt = filt || 'all';
+    const cs = CARDS.filter(c => c.deck === d), names = ['Not seen', 'Learning', 'Mastered'];
+    const shownCs = cs.filter(c => filt === 'all' || cardStatus(c) === +filt);
+    const cnt = s => cs.filter(c => cardStatus(c) === s).length;
+    main.innerHTML = `<div class="head"><div><h1>${esc(d)}</h1><div class="muted">${cnt(2)} mastered · ${cnt(1)} learning · ${cnt(0)} not seen</div></div><button class="btn sm" id="back">‹ Back to decks</button></div>
+    <div class="row" style="margin-bottom:12px">${[['all', 'All ' + cs.length], ['2', 'Mastered ' + cnt(2)], ['1', 'Learning ' + cnt(1)], ['0', 'Not seen ' + cnt(0)]].map(([k, t]) => `<button class="btn sm ${filt === k ? 'primary' : ''}" data-f="${k}">${t}</button>`).join('')}
+    <button class="btn sm" id="studyDeck">Study this deck’s due cards</button> <button class="btn sm" id="revDeck">Go over cards I’ve studied (${cnt(1) + cnt(2)})</button></div>
+    <div class="card">${shownCs.length ? shownCs.map(c => { const s = cardStatus(c), st = S.cards[c.id]; return `<details class="li" style="display:block"><summary style="cursor:pointer"><span class="pill ${['', 'warn-t', 'good-t'][s]}" style="margin-right:8px">${names[s]}</span>${esc(c.front)}</summary><div style="margin:8px 0 4px 4px">${esc(c.back)}${st ? `<div class="muted small" style="margin-top:6px">Next review: ${st.due <= dstr() ? 'today' : esc(st.due)}</div>` : ''}</div></details>`; }).join('') : '<p class="muted">No cards here yet.</p>'}</div>`;
+    document.getElementById('back').onclick = setup;
+    document.getElementById('studyDeck').onclick = () => { deck = d; queue = shuffle(dueCards(d)); start(); };
+    document.getElementById('revDeck').onclick = () => { deck = d; queue = shuffle(cs.filter(c => cardStatus(c) > 0)); start(); };
+    main.querySelectorAll('[data-f]').forEach(b => b.onclick = () => deckList(d, b.dataset.f));
   }
   function start() { if (!queue.length) { alert('All done for today in this deck: no reviews are due and today’s new cards are used up. Come back tomorrow, or use "Cram whole deck".'); return; } next(); }
   function next() {
@@ -1137,7 +1172,7 @@ routes.progress = function () {
   <div class="grid g4">
     <div class="card stat"><div class="v">${ov.acc == null ? '–' : Math.round(ov.acc * 100) + '%'}</div><div class="l">Average score</div></div>
     <div class="card stat"><div class="v">${ov.attempts}</div><div class="l">Questions attempted (incl. retries)</div></div>
-    <div class="card stat"><div class="v">${mastered}/${CARDS.length}</div><div class="l">Flashcards mastered</div></div>
+    <div class="card stat"><div class="v">${mastered}/${CARDS.length}</div><div class="l">Flashcards mastered <span class="small">(${CARDS.filter(c => cardStatus(c) === 1).length} learning)</span></div></div>
     <div class="card stat"><div class="v">${read}/${NOTES.length + STRAT.length}</div><div class="l">Lessons reviewed</div></div>
   </div>
   <div class="card"><h2>By Client Needs category</h2>${CATS.map(c => {
@@ -1145,8 +1180,19 @@ routes.progress = function () {
     return `<div class="li"><div class="grow"><div class="row"><b>${esc(c.name)}</b><span class="muted small">${c.range} of exam</span><span class="spacer"></span><span class="small muted">${st.answered}/${st.total} done</span></div>
       <div class="bar ${v == null ? '' : v >= 70 ? 'good' : v >= 55 ? 'warn' : 'bad'}"><i style="width:${v || 0}%"></i></div></div><b style="width:48px;text-align:right">${v == null ? '–' : v + '%'}</b></div>`;
   }).join('')}<p class="small muted">Green 70%+ · Yellow 55–69% · Red below 55%. Aim for green in every area, and work hardest on the red areas.</p></div>
-  <div class="card"><h2>Recent sessions</h2>${hist.length ? `<table class="tbl"><tr><th>Date</th><th>Type</th><th>Questions</th><th>Score</th><th>Time</th></tr>${hist.map(h => `<tr><td>${new Date(h.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</td><td>${h.kind === 'case' ? 'Case study' : h.mode === 'exam' ? 'NCLEX-style exam' : h.mode === 'test' ? 'Timed test' : 'Tutor'}</td><td>${h.n}</td><td>${pct(h.earned, h.max)}%</td><td>${h.mins} min</td></tr>`).join('')}</table>` : '<div class="empty">No sessions yet.</div>'}</div>`;
+  <div class="card"><h2>Recent sessions</h2>${hist.length ? `<table class="tbl"><tr><th>Date</th><th>Type</th><th>Questions</th><th>Score</th><th>Time</th><th></th></tr>${hist.map((h, hi) => `<tr><td>${new Date(h.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</td><td>${h.kind === 'case' ? 'Case study' : h.mode === 'exam' ? 'NCLEX-style exam' : h.mode === 'test' ? 'Timed test' : 'Tutor'}</td><td>${h.n}</td><td>${pct(h.earned, h.max)}%</td><td>${h.mins} min</td><td>${h.ids ? `<button class="btn sm" data-ph="${S.history.length - 1 - hi}">Review</button>` : ''}</td></tr>`).join('')}</table><p class="small muted">Tap <b>Review</b> to reopen a past session and read every question with your answer and the rationale.</p>` : '<div class="empty">No sessions yet.</div>'}</div>`;
+  main.querySelectorAll("[data-ph]").forEach(b => b.onclick = () => reviewPast(S.history[+b.dataset.ph]));
 };
+
+function lastCaseRun(id) { for (let i = S.history.length - 1; i >= 0; i--) { const h = S.history[i]; if (h.ids && h.kind === 'case' && (h.caseId === id || h.ids.every(x => QMAP[x] && QMAP[x].caseId === id))) return h; } return null; }
+function reviewPast(h) {
+  const ids = h.ids.filter(x => QMAP[x] && h.resp && h.resp[x]);
+  if (!ids.length) return alert('This session can’t be reopened.');
+  const scores = {}, locked = {}; ids.forEach(x => { scores[x] = scoreQ(QMAP[x], h.resp[x]); locked[x] = true; });
+  const caseId = h.caseId || (h.kind === 'case' && QMAP[ids[0]].caseId) || undefined;
+  SES = { ids, i: 0, mode: h.mode, kind: h.kind, caseId, resp: h.resp, locked, scores, started: h.at - (h.mins || 0) * 60000, ended: h.at, finished: true, past: true };
+  go('#results');
+}
 
 /* ---------- CPR ---------- */
 routes.cpr = function () {
@@ -1214,7 +1260,7 @@ routes.settings = function () {
     rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d.settings || !d.answers) throw new Error('Not an NCLEX Prep backup'); if (confirm('Replace current progress with this backup?')) { localStorage.setItem(STORE, JSON.stringify(d)); S = load(); route(); } } catch (err) { alert('Could not import: ' + err.message); } };
     rd.readAsText(f);
   };
-  document.getElementById('rs').onclick = () => { if (confirm('Delete ALL progress? This cannot be undone.') && confirm('Are you sure?')) { localStorage.removeItem(STORE); S = defaults(); save(); go('#dashboard'); } };
+  document.getElementById('rs').onclick = () => { if (confirm('Delete ALL progress? This cannot be undone.') && confirm('Are you sure?')) { const u = S._user; localStorage.removeItem(STORE); S = defaults(); if (u) S._user = u; S._resetAt = Date.now(); save(); go('#dashboard'); if (syncCfg()) syncNow(); } };
 };
 
 /* ---------- US-term helper (for nurses educated outside the US) ----------
@@ -1337,7 +1383,7 @@ function applyTheme() {
 if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', () => { if (themePref() === 'system') applyTheme(); });
 applyTheme();
 
-window.__nclex = { renderQ, scoreQ, newResp, routes, buildPlan, startExam, examNext, get SES() { return SES; } };
+window.__nclex = { renderQ, scoreQ, newResp, routes, buildPlan, startExam, examNext, mergeStates, get SES() { return SES; } };
 route();
 if (syncCfg()) syncNow();
 })();
