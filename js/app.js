@@ -125,11 +125,19 @@ async function readGist(cfg) {
 async function writeGist(cfg, state) {
   await gh('/gists/' + cfg.gistId, cfg.token, { method: 'PATCH', body: JSON.stringify({ files: { [SYNC_FILE]: { content: JSON.stringify(state) } } }) });
 }
-function applyState(next) {
+function applyState(next, background) {
   S = next; stampKeys(true);
   try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* ignore */ }
-  if (!location.hash.startsWith('#session')) { try { route(); } catch (e) { /* page not ready yet */ } }
+  if (location.hash.startsWith('#session')) return;
+  // A background sync only refreshes overview pages, keeping the scroll position. It never redraws a quiz
+  // result, lesson, flashcard or case page mid-use (they pick up the new data on the next page you open).
+  const name = (location.hash || '#dashboard').slice(1).split('/')[0];
+  if (background && !['dashboard', 'plan', 'progress', 'mistakes', 'qbank', 'settings'].includes(name)) return;
+  const y = window.scrollY;
+  try { route(); if (background) window.scrollTo(0, y); } catch (e) { /* page not ready yet */ }
 }
+/* JSON with sorted keys, so two states holding the same data compare equal whatever their key order */
+function canon(o) { return JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce((r, x) => (r[x] = v[x], r), {}) : v); }
 async function syncNow() {
   const cfg = syncCfg(); if (!cfg || !cfg.gistId) return;
   if (SY.busy) { SY.again = true; return; }
@@ -138,9 +146,9 @@ async function syncNow() {
   try {
     const remote = await readGist(cfg);
     const merged = mergeStates(S, remote);
-    const mj = JSON.stringify(merged);
-    if (mj !== JSON.stringify(S)) applyState(merged);
-    if (mj !== JSON.stringify(remote)) await writeGist(cfg, merged);
+    const mj = canon(merged);
+    if (mj !== canon(S)) applyState(merged, true);
+    if (mj !== canon(remote)) await writeGist(cfg, merged);
     cfg.last = Date.now(); setSyncCfg(cfg);
     SY.status = 'Synced'; SY.err = false;
   } catch (e) { SY.status = 'Sync problem: ' + e.message; SY.err = true; }
