@@ -48,6 +48,7 @@ let keyCache = {};
 function stampKeys(initial) {
   S._mt = S._mt || {}; const now = Date.now();
   Object.keys(S).forEach(k => { if (k === '_mt') return; const j = JSON.stringify(S[k]); if (!initial && keyCache[k] !== j) S._mt[k] = now; keyCache[k] = j; });
+  if (!initial) Object.keys(keyCache).forEach(k => { if (!(k in S)) { S._mt[k] = now; delete keyCache[k]; } }); // removed parts count as changed
 }
 stampKeys(true);
 function save() {
@@ -100,7 +101,7 @@ function mergeStates(a, b) {
     } else if (k === 'history') {
       const seen = new Set();
       out[k] = [...(b.history || []), ...(a.history || [])].filter(h => { const key = h.at + ':' + h.n + ':' + h.kind; if (seen.has(key)) return false; seen.add(key); return true; }).sort((x, y) => x.at - y.at);
-    } else out[k] = (am[k] || 0) > (bm[k] || 0) ? (k in a ? a[k] : b[k]) : (k in b ? b[k] : a[k]);
+    } else { const useA = (am[k] || 0) > (bm[k] || 0), src = useA ? a : b, oth = useA ? b : a, sm = useA ? am : bm; if (k in src) out[k] = src[k]; else if (!sm[k]) out[k] = oth[k]; /* else: removed on the newer side, so it stays removed */ }
     mt[k] = Math.max(am[k] || 0, bm[k] || 0);
   });
   out._mt = mt;
@@ -962,7 +963,11 @@ const NEW_ORDER = (() => {
   while (u < us.length) out.push(us[u++]);
   return out;
 })();
-function newLeftToday() { return Math.max(0, NEW_PER_DAY() - ((S.newLog || {})[dstr()] || 0)); }
+function newLeftToday() {
+  // never count more new cards today than cards actually studied (protects against a stale counter after a reset)
+  const used = Math.min((S.newLog || {})[dstr()] || 0, Object.keys(S.cards || {}).length);
+  return Math.max(0, NEW_PER_DAY() - used);
+}
 function dueInfo(deck) {
   const t = dstr(), inDeck = c => !deck || deck === 'all' || c.deck === deck;
   const reviews = CARDS.filter(c => inDeck(c) && S.cards[c.id] && S.cards[c.id].due <= t);
