@@ -1,0 +1,352 @@
+/* NCLEX Prep — NGN-format set s25 (original). Lesson-linked practice: heart inflammation/valves, vascular, SCI, skin, peds 2, personality disorders. */
+window.NCLEX_QUESTIONS.push(
+
+/* ---------- pad-heartinflam ---------- */
+{ id: 's25pa1', cat: 'pa', lesson: 'pad-heartinflam', type: 'sata', diff: 2, topic: 'Acute pericarditis: plan of care',
+  stem: 'A 34-year-old client had a viral upper respiratory infection last week and now reports sharp chest pain, 6/10, that is worse lying flat and with deep breaths and eases when sitting up. T 100.6°F (38.1°C), BP 124/78 mm Hg, HR 98/min, RR 20/min, SpO2 97% on room air. A scratchy rub is heard at the left lower sternal border, and the ECG shows widespread ST elevation. Which interventions should the nurse include in the plan of care? <b>Select all that apply.</b>',
+  options: ['Help the client sit upright and lean forward over the overbed table', 'Give ibuprofen as prescribed, with food', 'Give colchicine as prescribed and teach the client to report diarrhea', 'Start a continuous heparin infusion to prevent clots', 'Check BP, neck veins, and heart sounds regularly for signs of tamponade', 'Place the client supine with the legs raised', 'Encourage brisk hallway walking to build endurance'],
+  answer: [0, 1, 2, 4],
+  why: ['Correct. Leaning forward moves the heart away from the inflamed back layer of the pericardium and eases pain.', 'Correct. NSAIDs are first-line for pericarditis.', 'Correct. Colchicine lowers recurrence; diarrhea is its common side effect, and severe diarrhea suggests toxicity.', 'Anticoagulants are avoided when possible because they can cause bleeding into the pericardial sac.', 'Correct. Effusion can progress to tamponade: falling BP, JVD, and muffled heart sounds.', 'Lying flat makes pericarditis pain worse.', 'Rest is part of treatment while the pericardium is inflamed.'],
+  rationale: 'Pain that changes with position and breathing, a friction rub, fever, and widespread ST elevation after a viral illness point to <b>pericarditis</b>. Care is an upright, leaning-forward position, <b>NSAIDs plus colchicine</b>, rest, and close watching for <b>tamponade</b>. Heparin raises the risk of bleeding into the sac, and lying flat or exercising worsens the pain.',
+  tip: 'Pericarditis: lean forward, NSAID + colchicine, watch for Beck’s triad.' },
+
+{ id: 's25pa2', cat: 'pa', lesson: 'pad-heartinflam', type: 'matrix', diff: 2, topic: 'Endocarditis: evaluating IV antibiotics',
+  stem: 'A client with infective endocarditis of the mitral valve is on day 10 of IV vancomycin through a PICC line. The nurse assesses the client. For each finding, indicate whether it shows <b>expected progress</b> or <b>requires follow-up</b>.',
+  cols: ['Expected progress', 'Requires follow-up'],
+  rows: [
+    { text: 'Temperature 99.1°F (37.3°C); it was 102.4°F (39.1°C) on admission', answer: 0 },
+    { text: 'CRP falling from 9.8 to 3.1 mg/dL', answer: 0 },
+    { text: 'New slurred speech and right arm weakness', answer: 1 },
+    { text: 'Left flank pain with pink-tinged urine', answer: 1 },
+    { text: 'Vancomycin trough within target range; creatinine 0.9 mg/dL and stable', answer: 0 },
+    { text: 'Left foot suddenly cold, pale, and painful', answer: 1 },
+    { text: 'PICC site clean and dry with no redness', answer: 0 }
+  ],
+  rationale: 'Falling fever and falling inflammation markers (CRP) show the antibiotics are working, and a safe drug level with stable kidney function means the drug can continue. Vegetations can break off and travel: new one-sided weakness and slurred speech suggest an <b>embolic stroke</b>, flank pain with hematuria suggests a <b>kidney infarct</b>, and a cold, pale, painful foot suggests an <b>arterial embolus</b>. Each needs immediate follow-up.',
+  tip: 'Endocarditis: improving = fever and CRP down; danger = signs of emboli anywhere.' },
+
+{ id: 's25pa3', cat: 'pa', lesson: 'pad-heartinflam', type: 'bowtie', diff: 3, topic: 'Tamponade after cardiac surgery',
+  stem: 'Four hours after coronary artery bypass surgery, the nurse notes that mediastinal chest tube drainage, which had been about 100 mL/hr, has been 0 mL for the last 30 minutes. BP 84/66 mm Hg (was 118/72), HR 128/min, RR 26/min, SpO2 93%. The neck veins are distended with the head of the bed at 45°. Heart sounds are faint. Systolic BP drops 14 mm Hg during inspiration. Breath sounds are present in both lungs and the trachea is midline. <b>Complete the diagram</b> by choosing the condition the client is most likely experiencing, 2 actions to take, and 2 parameters to monitor.',
+  conditions: ['Cardiac tamponade', 'Hypovolemic shock from hemorrhage', 'Tension pneumothorax', 'Acute pericarditis'],
+  condAns: 0,
+  actions: ['Notify the surgeon or rapid response team immediately', 'Prepare for emergency pericardiocentesis or return to surgery', 'Give furosemide IV to reduce fluid', 'Apply nitroglycerin paste to lower afterload', 'Recheck the chest tube drainage in 1 hour'],
+  actAns: [0, 1],
+  params: ['Blood pressure and pulse pressure', 'Neck veins and heart sounds', 'Serum potassium', 'Capillary blood glucose', 'Urine specific gravity'],
+  parAns: [0, 1],
+  rationale: 'Drainage that suddenly stops, plus <b>hypotension, JVD, and muffled heart sounds</b> (Beck’s triad) and pulsus paradoxus, means blood is collecting around the heart: <b>cardiac tamponade</b>. Hemorrhage alone would give flat neck veins, and tension pneumothorax would cause absent breath sounds and tracheal shift. The nurse calls for help at once and prepares for pericardiocentesis or surgery. Diuretics and nitrates lower preload and make tamponade worse; waiting an hour delays lifesaving care. BP, pulse pressure, neck veins, and heart sounds show whether pressure on the heart is relieved or returning.',
+  tip: 'Tamponade = low, full, quiet: low BP, full neck veins, quiet heart.' },
+
+{ id: 's25pa4', cat: 'pa', lesson: 'pad-heartinflam', type: 'cloze', diff: 2, topic: 'Mechanical valve: low INR',
+  stem: 'A client with a mechanical mitral valve takes warfarin daily. The provider’s INR goal is 2.5–3.5. Today’s INR is 1.4. <b>Complete the sentences.</b>',
+  text: 'The nurse interprets this INR as {{0}}. The nurse’s best action is to {{1}}. Teaching should include {{2}}.',
+  blanks: [
+    { options: ['below goal, raising the risk of a valve clot and stroke', 'within the safe range for a mechanical valve', 'above goal, raising the risk of bleeding'], answer: 0 },
+    { options: ['ask about missed doses and diet changes and notify the provider', 'hold the next warfarin dose', 'give vitamin K as a standing order'], answer: 0 },
+    { options: ['keeping vitamin K intake steady from week to week', 'avoiding all green vegetables', 'switching to apixaban, which needs no blood tests'], answer: 0 }
+  ],
+  rationale: 'An INR of 1.4 is <b>below the goal</b> for a mechanical valve, so the client is at risk for a clot on the valve and an embolic stroke. The nurse looks for causes (missed doses, more leafy greens) and notifies the provider, who may adjust the dose or bridge with heparin. Holding warfarin or giving vitamin K would lower the INR further. <b>DOACs are not used with mechanical valves</b>, and the client does not need to avoid greens, only keep the amount consistent.',
+  tip: 'Mechanical valve = lifelong warfarin; a low INR is a clot risk, not “safe.”' },
+
+{ id: 's25pa5', cat: 'pa', lesson: 'pad-heartinflam', type: 'sata', diff: 3, topic: 'Hypertrophic cardiomyopathy teaching',
+  stem: 'A 20-year-old college basketball player was diagnosed with hypertrophic cardiomyopathy after fainting during practice. The client is prescribed metoprolol. The nurse evaluates discharge teaching. Which client statements indicate the teaching was <b>understood</b>? <b>Select all that apply.</b>',
+  options: ['“I’ll drink plenty of fluids, especially on hot days.”', '“I’ll stop competitive basketball, as my cardiologist told me.”', '“I’ll take my metoprolol every day, even when I feel fine.”', '“My parents and my brother should be screened for this too.”', '“Hot yoga would be a good way for me to stay in shape.”', '“If my ankles swell, I’ll take a water pill to keep my heart light.”', '“I can use my dad’s nitroglycerin if I get chest pain.”'],
+  answer: [0, 1, 2, 3],
+  why: ['Correct. Dehydration lowers preload and worsens outflow obstruction.', 'Correct. Strenuous competitive sports raise the risk of sudden death.', 'Correct. Beta-blockers slow the heart so the thick ventricle can relax and fill.', 'Correct. The condition often runs in families; first-degree relatives are screened.', 'Heat and heavy sweating cause dehydration, which worsens obstruction.', 'Diuretics lower preload and can worsen obstruction; swelling should be reported, not self-treated.', 'Nitrates lower preload and can cause syncope in hypertrophic cardiomyopathy.'],
+  rationale: 'In <b>hypertrophic cardiomyopathy</b>, a thick septum can block outflow, and anything that lowers the filling volume (dehydration, diuretics, nitrates) or raises contractility makes the blockage worse. Safe self-care is staying hydrated, avoiding strenuous competitive sports, taking the beta-blocker every day, and having family members screened.',
+  tip: 'HCM: keep the tank full and the heart slow; avoid dehydration, nitrates, and diuretics.' },
+
+{ id: 's25pa6', cat: 'pa', lesson: 'pad-heartinflam', type: 'mc', diff: 2, topic: 'Valve disease: who first',
+  stem: 'The nurse receives report on four clients on a cardiac unit. Which client should the nurse see <b>first</b>?',
+  options: ['A client with pericarditis whose chest pain is 4/10 when leaning forward and 6/10 lying flat', 'A client with a mechanical aortic valve whose INR is 3.0 and whose valve click is audible', 'A client with mitral valve prolapse who reports palpitations after drinking two cups of coffee', 'A client with aortic stenosis who became dizzy and fainted briefly while walking to the bathroom'],
+  answer: 3,
+  why: ['Position-related pain eased by leaning forward is expected in pericarditis.', 'An INR of 3.0 is within the usual mechanical valve goal, and a click is normal.', 'Palpitations with caffeine are common in mitral valve prolapse; the teaching is to cut back on caffeine.', 'Correct. Syncope is part of the aortic stenosis triad and shows that blood flow to the brain is critically low; sudden death is a risk.'],
+  rationale: 'Aortic stenosis causes <b>angina, syncope, and dyspnea</b>. Fainting with exertion means the narrowed valve cannot let enough blood out to the brain, and the client is at risk of sudden death, so this client is seen first. The other findings are expected or routine for each condition.',
+  tip: 'Aortic stenosis + syncope = unstable until proven otherwise.' },
+
+/* ---------- pad-vascular ---------- */
+{ id: 's25pa7', cat: 'pa', lesson: 'pad-vascular', type: 'sata', diff: 2, topic: 'Peripheral arterial disease: plan of care',
+  stem: 'A 66-year-old client who smokes 1 pack a day reports calf cramping after walking 1 block that goes away with rest. Both feet are cool, shiny, and hairless; pedal pulses are weak. Ankle-brachial index (ABI) is 0.68. Which interventions should the nurse include in the plan of care? <b>Select all that apply.</b>',
+  options: ['Walk until leg pain starts, rest, then walk again, building up to about 30 minutes most days', 'Keep the legs level or slightly dependent rather than raised', 'Provide smoking-cessation resources', 'Use a heating pad to warm the feet at night', 'Inspect the feet daily and wear well-fitting shoes', 'Put on compression stockings each morning', 'Raise the legs on pillows above heart level'],
+  answer: [0, 1, 2, 4],
+  why: ['Correct. Walk–rest–walk exercise builds collateral circulation.', 'Correct. Gravity helps arterial blood flow down to the feet.', 'Correct. Smoking constricts arteries and speeds disease progression.', 'Reduced sensation and blood flow make burns likely; no heating pads.', 'Correct. Poorly perfused feet heal poorly; injuries must be found early.', 'Compression squeezes already poorly perfused arteries; it is for venous disease.', 'Elevation reduces arterial flow and worsens pain.'],
+  rationale: 'An ABI of 0.9 or less means <b>peripheral arterial disease</b>; 0.68 is moderate disease. The plan focuses on getting blood to the legs: <b>walk to the point of pain, rest, and repeat</b>, keep the legs down, stop smoking, and protect the feet. Elevation and compression help venous disease but harm arterial flow, and heat can burn numb skin.',
+  tip: 'Arterial = legs down; venous = legs up.' },
+
+{ id: 's25pa8', cat: 'pa', lesson: 'pad-vascular', type: 'matrix', diff: 1, topic: 'Arterial vs venous findings',
+  stem: 'The nurse is assessing clients in a vascular clinic. For each finding, indicate whether it is more typical of <b>peripheral arterial disease</b> or <b>chronic venous insufficiency</b>.',
+  cols: ['Peripheral arterial disease', 'Chronic venous insufficiency'],
+  rows: [
+    { text: 'Shiny, hairless, cool skin with weak pedal pulses', answer: 0 },
+    { text: 'Brown discoloration and edema around the ankles', answer: 1 },
+    { text: 'Shallow, irregular ulcer at the medial ankle with a red base and heavy drainage', answer: 1 },
+    { text: 'Deep, punched-out, painful ulcer on a toe with a pale base', answer: 0 },
+    { text: 'Pain at night that improves when the legs hang over the side of the bed', answer: 0 },
+    { text: 'Aching heaviness that is worse at the end of the day and better with elevation', answer: 1 }
+  ],
+  rationale: 'Arterial disease means <b>too little blood in</b>: cool, pale, shiny skin, weak pulses, painful deep ulcers on the toes or heels, and pain relieved by dangling the legs. Venous disease means <b>blood cannot get back out</b>: warm, swollen, brown-stained skin, shallow draining ulcers at the medial ankle, and aching that is relieved by elevation.',
+  tip: '' },
+
+{ id: 's25pa9', cat: 'pa', lesson: 'pad-vascular', type: 'highlight', diff: 2, topic: 'Hypertensive emergency: recognize cues',
+  stem: 'A 56-year-old client comes to the emergency department. The nurse reviews the triage note. <b>Click to highlight the findings that require immediate follow-up.</b>',
+  segments: ['BP 218/128 mm Hg, rechecked with a correctly sized cuff.', 'Reports a severe headache and blurred vision since this morning.', 'Ran out of clonidine 2 days ago and did not refill it.', 'Alert and oriented to person, place, time, and situation.', 'Urine dipstick shows 3+ protein.', 'Heart rate 88/min and regular.', 'SpO2 97% on room air.', 'Takes a daily multivitamin.'],
+  answer: [0, 1, 2, 4],
+  rationale: 'BP over 180/120 with <b>signs of organ damage</b> (severe headache, blurred vision, protein in the urine) is a <b>hypertensive emergency</b>, not just urgency. Stopping clonidine suddenly causes <b>rebound hypertension</b>, which likely triggered this episode. Normal orientation, heart rate, oxygen saturation, and a multivitamin do not need follow-up.',
+  tip: 'Crisis BP + organ damage = emergency: IV meds and careful lowering.' },
+
+{ id: 's25pa10', cat: 'pa', lesson: 'pad-vascular', type: 'cloze', diff: 3, topic: 'Lowering BP in hypertensive emergency',
+  stem: 'A client in hypertensive emergency has a BP of 216/126 mm Hg, which is a mean arterial pressure (MAP) of 156 mm Hg. A nicardipine infusion is started in the intensive care unit. <b>Complete the sentences.</b>',
+  text: 'During the first hour, the nurse titrates the infusion so the MAP falls to no lower than about {{0}} mm Hg. Lowering it faster than this puts the client at risk for {{1}}. After the first hour, the BP should be lowered {{2}}.',
+  blanks: [
+    { options: ['117', '78', '140', '93'], answer: 0 },
+    { options: ['stroke, MI, or kidney injury from poor perfusion', 'rebound hypertension', 'hyperkalemia'], answer: 0 },
+    { options: ['gradually over the next 24–48 hours', 'to 120/80 mm Hg within the next hour', 'only if symptoms return'], answer: 0 }
+  ],
+  rationale: 'In a hypertensive emergency, the MAP is lowered by <b>no more than about 25% in the first hour</b>: 156 × 0.75 = about 117 mm Hg. The brain and kidneys have adapted to high pressure, so a rapid drop to “normal” starves them of blood and can cause stroke, MI, or kidney injury. After the first hour, BP is brought down gradually over 24–48 hours unless the provider sets a different goal (for example, aortic dissection).',
+  tip: 'Hypertensive emergency: down 25% in hour 1, then slowly.' },
+
+{ id: 's25pa11', cat: 'pa', lesson: 'pad-vascular', type: 'sata', diff: 3, topic: 'DVT: enoxaparin and warfarin teaching',
+  stem: 'A client with a left calf DVT is being discharged on enoxaparin injections while warfarin is started. The nurse evaluates the client’s understanding. Which statements indicate the teaching was <b>understood</b>? <b>Select all that apply.</b>',
+  options: ['“I’ll inject into my belly at least 2 inches away from my navel.”', '“I’ll push the air bubble out of the syringe before I inject.”', '“I won’t rub the spot after the injection.”', '“I’ll keep the amount of leafy greens I eat about the same each week.”', '“I’ll massage my calf when it feels tight.”', '“I’ll call 911 if I suddenly get short of breath or have chest pain.”', '“I’ll need INR blood tests while I take warfarin.”'],
+  answer: [0, 2, 3, 5, 6],
+  why: ['Correct. The abdomen at least 2 inches from the navel is the preferred site.', 'The air bubble in a prefilled syringe is kept; expelling it can waste drug and increase bruising.', 'Correct. Rubbing increases bruising.', 'Correct. Steady vitamin K intake keeps the INR stable.', 'Massage can dislodge the clot and cause a pulmonary embolism.', 'Correct. Sudden dyspnea and chest pain suggest a PE, an emergency.', 'Correct. Warfarin needs INR checks; the usual goal is 2–3.'],
+  rationale: 'Enoxaparin is injected into the abdomen with the <b>air bubble kept in</b> and <b>no rubbing</b>. Warfarin takes days to work, so the two overlap, and the INR is checked with a goal usually of 2–3; a steady intake of vitamin K keeps it stable. The client must <b>never massage the leg</b> and must treat sudden shortness of breath or chest pain as a possible <b>pulmonary embolism</b>.',
+  tip: '' },
+
+{ id: 's25pa12', cat: 'pa', lesson: 'pad-vascular', type: 'mc', diff: 2, topic: 'After AAA repair',
+  stem: 'The nurse is caring for a client on the first day after open repair of an abdominal aortic aneurysm. Which finding requires the nurse’s <b>immediate</b> action?',
+  options: ['Incision pain rated 4/10 while using patient-controlled analgesia', 'Urine output of 20 mL/hr for the past 2 hours', 'Hypoactive bowel sounds with a soft, non-distended abdomen', 'Pedal pulses 2+ in both feet, which are warm'],
+  answer: 1,
+  why: ['Mild to moderate incisional pain is expected and is being managed.', 'Correct. Output under 30 mL/hr suggests poor kidney perfusion; the aorta may have been clamped near the renal arteries.', 'Slow bowel sounds are common on day 1; distention with absent sounds would suggest bowel ischemia.', 'Strong, equal pulses and warm feet show the graft is open.'],
+  rationale: 'After AAA repair, the nurse watches the kidneys, legs, bowel, and graft. Urine output below <b>30 mL/hr</b> suggests reduced kidney blood flow from clamping, low volume, or graft problems and must be reported now. Mild pain, slow bowel sounds without distention, and good pedal pulses are expected.',
+  tip: 'After AAA repair: urine 30 mL/hr or more, pulses present, abdomen soft.' },
+
+/* ---------- pad-sci ---------- */
+{ id: 's25pa13', cat: 'pa', lesson: 'pad-sci', type: 'order', diff: 2, topic: 'Autonomic dysreflexia: sequence',
+  stem: 'A client with a T3 spinal cord injury from 3 years ago reports a pounding headache. BP 196/104 mm Hg (baseline 96/60), HR 50/min. The face is flushed and sweaty. Place the nurse’s actions in the order they should be performed.',
+  items: ['Raise the head of the bed to a sitting position and lower the legs', 'Loosen tight clothing, the abdominal binder, and leg-bag straps', 'Check the urinary catheter for kinks, then scan or catheterize the bladder', 'Apply anesthetic gel and check the rectum for stool', 'Give the prescribed fast-acting antihypertensive if the BP stays high after the trigger is removed'],
+  rationale: '“<b>Sit, strip, search</b>”: sitting up with the legs down pools blood and lowers BP at once. Next, remove anything tight, then search for the trigger, starting with the <b>bladder</b> (the most common cause), then the bowel (using anesthetic gel so the exam itself does not worsen the reflex). BP is checked every 2–5 minutes throughout, and a drug is used only if the BP stays high once the trigger is removed.',
+  tip: 'Dysreflexia: position first, drugs last.' },
+
+{ id: 's25pa14', cat: 'pa', lesson: 'pad-sci', type: 'bowtie', diff: 3, topic: 'Neurogenic shock',
+  stem: 'Two hours after a diving accident, a client with a complete C6 spinal cord injury has BP 80/46 mm Hg, HR 44/min, RR 18/min, and SpO2 96% on 2 L/min. The skin is warm, dry, and flushed. There are no reflexes below the injury. Hemoglobin is 14.2 g/dL, unchanged from arrival, and the abdominal ultrasound shows no bleeding. <b>Complete the diagram</b> by choosing the condition the client is most likely experiencing, 2 actions to take, and 2 parameters to monitor.',
+  conditions: ['Neurogenic shock', 'Hemorrhagic shock', 'Autonomic dysreflexia', 'Septic shock'],
+  condAns: 0,
+  actions: ['Give IV fluids and norepinephrine as prescribed to keep the MAP at the ordered goal', 'Give atropine as prescribed for symptomatic bradycardia', 'Raise the head of the bed to high Fowler’s and lower the legs', 'Give nifedipine as prescribed', 'Place a heating pad on the legs'],
+  actAns: [0, 1],
+  params: ['BP and MAP', 'Heart rate and rhythm', 'Serum lipase', 'Hemoglobin A1C', 'Urine ketones'],
+  parAns: [0, 1],
+  rationale: 'An injury at T6 or above cuts off sympathetic tone, so vessels dilate and the heart slows: <b>hypotension, bradycardia, and warm, dry skin</b> = neurogenic shock. Hemorrhage would cause a fast pulse and cool, clammy skin, and the stable hemoglobin argues against it. Dysreflexia causes <b>high</b> BP and occurs later, so sitting up and nifedipine would be harmful now. Treatment is fluids, a vasopressor to keep the MAP at goal (often about 85–90), and atropine for a slow heart rate. Heating pads burn skin that has no sensation.',
+  tip: 'Neurogenic shock: slow and warm. Hemorrhagic shock: fast and cold.' },
+
+{ id: 's25pa15', cat: 'pa', lesson: 'pad-sci', type: 'sata', diff: 2, topic: 'High cervical injury: breathing plan',
+  stem: 'A client is on day 2 after an incomplete C4 spinal cord injury. The client is in a hard cervical collar, breathing with the abdomen, and has a weak cough. Vital capacity is 1,900 mL. Which interventions should the nurse include in the plan of care? <b>Select all that apply.</b>',
+  options: ['Measure vital capacity per protocol and report a falling trend', 'Perform an assisted cough by pushing upward below the diaphragm as the client coughs', 'Give oxygen before suctioning and keep atropine available', 'Use a head-tilt chin-lift if the airway becomes blocked', 'Notify the provider about a falling vital capacity only after SpO2 drops below 90%', 'Coach the client to use the incentive spirometer', 'Remove the cervical collar so the client can cough more easily'],
+  answer: [0, 1, 2, 5],
+  why: ['Correct. Swelling can climb the cord for 48–72 hours; a falling vital capacity is the early warning of respiratory failure.', 'Correct. The quad cough replaces weak abdominal muscles.', 'Correct. Suctioning can trigger severe bradycardia in high injuries.', 'Head tilt can move the neck; use a jaw-thrust.', 'SpO2 falls late; report the vital capacity trend early.', 'Correct. Deep breathing helps prevent atelectasis and pneumonia.', 'The collar keeps the spine still and must stay on.'],
+  rationale: 'C3–C5 nerves control the diaphragm, and swelling can rise up the cord in the first days. The nurse tracks <b>vital capacity</b> (falling or below about 15–20 mL/kg means preparing for intubation), clears secretions with <b>assisted cough</b> and incentive spirometry, and oxygenates before suctioning because vagal stimulation can cause bradycardia. The spine stays immobilized, and the airway is opened with a jaw-thrust.',
+  tip: 'C-spine injury: watch the vital capacity, not just the SpO2.' },
+
+{ id: 's25pa16', cat: 'pa', lesson: 'pad-sci', type: 'matrix', diff: 2, topic: 'Evaluating bladder and bowel programs',
+  stem: 'A client with a T3 spinal cord injury is in rehabilitation on an intermittent catheterization program every 4–6 hours and a morning bowel program. For each finding, indicate whether it shows the program is <b>effective</b> or <b>ineffective</b>.',
+  cols: ['Effective', 'Ineffective'],
+  rows: [
+    { text: 'Catheterized volumes of 350–450 mL', answer: 0 },
+    { text: 'Catheterized volume of 850 mL with a headache and facial flushing', answer: 1 },
+    { text: 'Soft, formed stool each morning about 30 minutes after breakfast and a suppository', answer: 0 },
+    { text: 'Cloudy, foul-smelling urine and temperature 101°F (38.3°C)', answer: 1 },
+    { text: 'No urine leaking between catheterizations', answer: 0 },
+    { text: 'No bowel movement for 4 days; hard stool felt in the rectum', answer: 1 }
+  ],
+  rationale: 'A working bladder program keeps volumes <b>under about 500 mL</b> with no leaking and no dysreflexia. A volume of 850 mL with headache and flushing shows overdistension triggering <b>autonomic dysreflexia</b>, so the schedule needs changing. Cloudy urine with fever suggests a UTI, the most common infection in long-term SCI. A good bowel program gives a soft stool at the same time each day, timed after a meal to use the gastrocolic reflex; impaction is both a failure and a dysreflexia trigger.',
+  tip: '' },
+
+{ id: 's25pa17', cat: 'pa', lesson: 'pad-sci', type: 'sata', diff: 3, topic: 'SCI discharge teaching',
+  stem: 'A client with T4 paraplegia is preparing for discharge home. The client uses a wheelchair, does intermittent self-catheterization, and takes baclofen for spasticity. Which statements indicate the client <b>needs more teaching</b>? <b>Select all that apply.</b>',
+  options: ['“I’ll shift my weight in my wheelchair every 15 minutes.”', '“If I get a pounding headache, I’ll lie down flat until it passes.”', '“I’ll carry a card that explains autonomic dysreflexia for emergency staff.”', '“I’ll check my skin every day with a long-handled mirror.”', '“I’ll use a heating pad on my legs when they feel cold.”', '“I can stop my baclofen on my own if it makes me sleepy.”', '“I’ll catheterize on my schedule even if I don’t feel full.”'],
+  answer: [1, 4, 5],
+  why: ['Correct practice. Weight shifts every 15 minutes prevent pressure injury.', 'Needs teaching. A pounding headache may be dysreflexia: sit up and check the bladder; lying flat raises BP further.', 'Correct practice. Emergency staff may not recognize dysreflexia.', 'Correct practice. Daily skin checks find pressure injuries early.', 'Needs teaching. The client cannot feel heat and the body takes on room temperature: burn risk.', 'Needs teaching. Stopping baclofen suddenly can cause seizures and high fever; taper only with the provider.', 'Correct practice. Bladder fullness may not be felt; scheduled emptying prevents overdistension.'],
+  rationale: 'A client with an injury at T6 or above has a <b>lifelong risk of dysreflexia</b>: the response to a pounding headache is to <b>sit up and search for the trigger</b>, not to lie down. Lost sensation and poor temperature control make heating pads dangerous, and <b>baclofen must not be stopped suddenly</b>. Weight shifts every 15 minutes, daily mirror checks, scheduled catheterization, and a wallet card are correct self-care.',
+  tip: '' },
+
+{ id: 's25pa18', cat: 'pa', lesson: 'pad-sci', type: 'mc', diff: 3, topic: 'Dysreflexia: next action',
+  stem: 'A client with a T5 spinal cord injury reports a sudden pounding headache. BP 184/102 mm Hg (baseline 98/62), HR 52/min. The nurse raises the head of the bed, lowers the legs, and loosens the abdominal binder. The indwelling catheter has no kinks and is draining clear urine, and a bladder scan shows 80 mL. The BP is now 178/100 mm Hg. What is the nurse’s <b>next</b> action?',
+  options: ['Give the PRN nifedipine now', 'Apply anesthetic gel and check the rectum for stool', 'Lower the head of the bed and recheck the BP in 30 minutes', 'Notify the provider and wait for new orders'],
+  answer: 1,
+  why: ['Drugs are used if the BP stays high after the trigger is removed; the search is not finished.', 'Correct. The bladder has been ruled out; the bowel is the next most common trigger, and the gel blocks further stimulation.', 'Lying down raises BP, and 30 minutes is far too long; BP is checked every 2–5 minutes.', 'The nurse keeps acting to remove the trigger; waiting delays care while BP stays dangerous.'],
+  rationale: 'Dysreflexia care is <b>sit up, loosen, then search: bladder → bowel → skin</b>. The bladder is empty and draining, so the nurse checks for <b>fecal impaction</b>, using anesthetic gel so the exam does not worsen the reflex. If the BP stays high (about 150 systolic or higher) after the trigger is removed, the prescribed fast-acting antihypertensive is given.',
+  tip: 'Bladder ruled out? Bowel next, with numbing gel.' },
+
+/* ---------- pad-skin ---------- */
+{ id: 's25pa19', cat: 'pa', lesson: 'pad-skin', type: 'sata', diff: 2, topic: 'Shingles: home care plan',
+  stem: 'A healthy 68-year-old client has painful vesicles in a band on the right side of the trunk that began yesterday. The client’s pregnant granddaughter, who never had chickenpox or the vaccine, lives in the home. Which instructions should the nurse include? <b>Select all that apply.</b>',
+  options: ['Keep the lesions completely covered until they crust over', 'Avoid contact with your granddaughter until all lesions have crusted', 'Start valacyclovir right away as prescribed', 'Break the blisters so they dry out faster', 'Wear snug synthetic clothing over the rash to protect it', 'You cannot get the shingles vaccine because you have now had shingles', 'Report any blisters near your eye or on the tip of your nose'],
+  answer: [0, 1, 2, 6],
+  why: ['Correct. Covering localized lesions prevents spread of the virus.', 'Correct. She can catch chickenpox from the fluid in the lesions until they crust.', 'Correct. Antivirals work best when started within 72 hours of the rash.', 'Opening blisters increases infection risk and spreads the virus.', 'Loose clothing reduces pain and friction.', 'The recombinant zoster vaccine is recommended even after a shingles episode.', 'Correct. These suggest eye involvement, which needs urgent eye care.'],
+  rationale: '<b>Shingles</b> follows one dermatome on one side. A person without immunity can catch <b>chickenpox</b> (not shingles) from the lesions until they crust, so lesions are kept covered and high-risk people (pregnant, newborns, immunocompromised) stay away. Antivirals within 72 hours, comfort measures, and loose clothing are the treatment. Lesions on the forehead or nose tip can mean eye involvement.',
+  tip: 'Shingles spreads chickenpox to the non-immune until every lesion crusts.' },
+
+{ id: 's25pa20', cat: 'pa', lesson: 'pad-skin', type: 'matrix', diff: 2, topic: 'Cellulitis: evaluate response',
+  stem: 'A client with cellulitis of the right lower leg has received IV antibiotics for 48 hours. The borders were marked with a pen on admission. For each finding, indicate whether it shows the client is <b>improving</b> or <b>requires immediate follow-up</b>.',
+  cols: ['Improving', 'Requires immediate follow-up'],
+  rows: [
+    { text: 'Redness now lies inside the pen-marked border', answer: 0 },
+    { text: 'Temperature 98.8°F (37.1°C); it was 101.8°F (38.8°C)', answer: 0 },
+    { text: 'Pain rated 9/10, far worse than the skin appearance suggests', answer: 1 },
+    { text: 'A dusky purple area with blisters and crackling under the skin', answer: 1 },
+    { text: 'BP 88/54 mm Hg (was 126/78), HR 118/min', answer: 1 },
+    { text: 'WBC 9,800/mm³; it was 16,200/mm³', answer: 0 }
+  ],
+  rationale: 'Redness pulling back inside the marked line, a normal temperature, and a falling WBC show the antibiotics are working. <b>Pain out of proportion</b>, dusky skin with blisters, and <b>crepitus</b> suggest <b>necrotizing fasciitis</b>, a surgical emergency. Falling BP with a fast pulse suggests sepsis. These need immediate notification.',
+  tip: 'Cellulitis: judge by the pen line; pain out of proportion = emergency.' },
+
+{ id: 's25pa21', cat: 'pa', lesson: 'pad-skin', type: 'highlight', diff: 3, topic: 'Stevens-Johnson syndrome: recognize cues',
+  stem: 'A client started carbamazepine 2 weeks ago for a seizure disorder and comes to the clinic with a “flu” and a rash. The nurse reviews the assessment. <b>Click to highlight the findings that require immediate follow-up.</b>',
+  segments: ['Temperature 102.2°F (39°C).', 'Painful red-purple rash spreading across the trunk.', 'Blisters on the back with areas of peeling skin.', 'Sores inside the mouth; reports pain when swallowing.', 'Both eyes red, burning, and crusted.', 'No seizures in the past 3 weeks.', 'Wears reading glasses.', 'Lung sounds clear in all fields.'],
+  answer: [0, 1, 2, 3, 4],
+  rationale: 'Fever, a <b>painful</b> spreading rash, blistering and peeling skin, and sores of the mouth and eyes 1–3 weeks after starting a high-risk drug (carbamazepine) suggest <b>Stevens-Johnson syndrome/toxic epidermal necrolysis</b>. The drug is stopped, the provider is notified, and the client is cared for like a major burn, often with eye care from ophthalmology. Seizure control, glasses, and clear lungs need no follow-up.',
+  tip: 'New drug + fever + painful peeling rash + mucous membranes = SJS.' },
+
+{ id: 's25pa22', cat: 'pa', lesson: 'pad-skin', type: 'cloze', diff: 1, topic: 'Pressure injury: stage and action',
+  stem: 'A bedbound client has a Braden score of 13. While turning the client, the nurse finds an area of intact skin over the sacrum that is still red 30 minutes after the client is repositioned and does not blanch when pressed. <b>Complete the sentences.</b>',
+  text: 'This finding is a {{0}}. The nurse’s best action is to {{1}}. The Braden score of 13 means the client {{2}}.',
+  blanks: [
+    { options: ['stage 1 pressure injury', 'stage 2 pressure injury', 'stage 3 pressure injury', 'normal reactive redness'], answer: 0 },
+    { options: ['keep pressure off the area and update the turning plan and support surface', 'massage the area to improve blood flow', 'apply a heating pad to the sacrum'], answer: 0 },
+    { options: ['is at risk for pressure injury', 'has no risk for pressure injury', 'needs no change in care'], answer: 0 }
+  ],
+  rationale: 'Intact skin with redness that <b>does not blanch</b> or fade within about 30 minutes is a <b>stage 1 pressure injury</b>; a stage 2 has open, partial-thickness skin loss. The key action is <b>pressure relief</b>: reposition, update the turning schedule, and use a pressure-redistribution surface. Massaging reddened bony areas damages tissue. On the Braden scale, a <b>lower score means higher risk</b>, and 18 or less means the client is at risk.',
+  tip: 'Braden: lower score = higher risk.' },
+
+{ id: 's25pa23', cat: 'pa', lesson: 'pad-skin', type: 'sata', diff: 1, topic: 'Skin cancer prevention teaching',
+  stem: 'After a basal cell carcinoma is removed, the nurse teaches the client about skin cancer prevention. The client has a 4-month-old infant. Which statements indicate the teaching was <b>understood</b>? <b>Select all that apply.</b>',
+  options: ['“I’ll use broad-spectrum sunscreen of SPF 30 or higher and reapply it every 2 hours and after swimming.”', '“A base tan from the tanning salon will protect me at the beach.”', '“Each month, I’ll check my scalp, the soles of my feet, and between my toes, using a mirror.”', '“I’ll keep my baby in the shade and in light protective clothing instead of using sunscreen.”', '“A mole only matters if it is bigger than a pencil eraser.”', '“I’ll plan my outdoor runs for before 10 AM or after 4 PM.”', '“I’ll report any mole that changes, itches, or bleeds.”'],
+  answer: [0, 2, 3, 5, 6],
+  why: ['Correct. Broad-spectrum SPF 30+ reapplied every 2 hours and after swimming or sweating.', 'Tanning beds cause skin cancer; no tan is protective.', 'Correct. Monthly self-exams include hidden areas.', 'Correct. Infants under 6 months are protected with shade and clothing rather than sunscreen.', 'Any changing (evolving) mole, or one that looks different from the others, is suspicious regardless of size.', 'Correct. UV exposure is strongest from 10 AM to 4 PM.', 'Correct. Evolving features (size, shape, color, itching, bleeding) are warning signs.'],
+  rationale: 'Prevention means <b>broad-spectrum SPF 30+</b> reapplied often, avoiding the sun from 10 AM to 4 PM, protective clothing, and <b>no tanning beds</b>. Monthly self-exams use the <b>ABCDE</b> rule, where E (evolving) matters most; size alone does not rule out melanoma. Infants under 6 months are kept in the shade and clothing.',
+  tip: '' },
+
+{ id: 's25pa24', cat: 'pa', lesson: 'pad-skin', type: 'mc', diff: 2, topic: 'Psoriasis: starting a biologic',
+  stem: 'A client with severe plaque psoriasis is scheduled to start a biologic injection. Which action should the nurse take <b>before</b> the first dose?',
+  options: ['Confirm that a tuberculosis screening test has been done and is negative', 'Schedule the client’s first phototherapy session', 'Teach the client how to use coal tar shampoo', 'Explain that psoriasis is not contagious'],
+  answer: 0,
+  why: ['Correct. Biologics suppress the immune system and can reactivate latent TB; screening comes first.', 'Phototherapy is a separate treatment and is not required before a biologic.', 'Useful scalp care, but it is not a safety step for the biologic.', 'Helpful teaching for body image, but it does not affect the safety of the first dose.'],
+  rationale: 'Biologic drugs block parts of the immune system, which raises the risk of serious infections, including <b>reactivation of latent tuberculosis</b>. A TB test is done before the first dose. The other actions are reasonable parts of psoriasis care but are not safety requirements for starting a biologic.',
+  tip: 'Biologic or immunosuppressant? Screen for TB and infection first.' },
+
+/* ---------- pad-peds2 ---------- */
+{ id: 's25pa25', cat: 'pa', lesson: 'pad-peds2', type: 'sata', diff: 2, topic: 'Infant dehydration: plan of care',
+  stem: 'An 11-month-old who is breastfed has had diarrhea and one episode of vomiting for 2 days. Weight is down 6%. The infant has had 2 wet diapers in the last 12 hours, has dry mucous membranes and no tears, and is alert and fussy. HR 158/min, capillary refill 2 seconds. Which interventions should the nurse include in the plan of care? <b>Select all that apply.</b>',
+  options: ['Give oral rehydration solution 5–10 mL by spoon or syringe every 1–5 minutes', 'Continue breastfeeding', 'Weigh diapers and weigh the infant daily on the same scale', 'Offer diluted apple juice between feedings', 'Add potassium chloride to an IV infusion now', 'Give loperamide to slow the diarrhea', 'Resume the infant’s usual diet once rehydrated'],
+  answer: [0, 1, 2, 6],
+  why: ['Correct. Small, frequent amounts are tolerated even with vomiting.', 'Correct. Breast milk is continued during rehydration.', 'Correct. 1 g of diaper weight = 1 mL of urine; daily weight is the best measure of fluid status.', 'Juice has too much sugar and too little sodium and can worsen diarrhea.', 'This infant does not need IV fluid, and potassium is never added until the child voids.', 'Antidiarrheal drugs are avoided in young children.', 'Correct. Early return to a normal diet speeds recovery.'],
+  rationale: 'A 5–10% weight loss with few wet diapers, no tears, dry mucous membranes, and tachycardia is <b>moderate dehydration</b>. An alert infant gets <b>oral rehydration solution</b> in small, frequent amounts, keeps breastfeeding, and returns to a normal diet early. Intake, output, and daily weights show whether the plan is working. Juice, antidiarrheals, and potassium before voiding are unsafe.',
+  tip: 'Mild–moderate dehydration: ORS by the spoonful, keep breastfeeding.' },
+
+{ id: 's25pa26', cat: 'pa', lesson: 'pad-peds2', type: 'matrix', diff: 2, topic: 'After cleft palate repair',
+  stem: 'A 12-month-old has returned to the unit after cleft palate repair. For each action, indicate whether it is <b>indicated</b> or <b>contraindicated</b>.',
+  cols: ['Indicated', 'Contraindicated'],
+  rows: [
+    { text: 'Offer clear fluids from the side of a cup as prescribed', answer: 0 },
+    { text: 'Give a pacifier to calm crying', answer: 1 },
+    { text: 'Feed soft foods with a spoon', answer: 1 },
+    { text: 'Position on the side or abdomen so secretions can drain', answer: 0 },
+    { text: 'Let the child drink from a straw cup', answer: 1 },
+    { text: 'Brush the child’s teeth with a soft toothbrush', answer: 1 },
+    { text: 'Hold and cuddle the child to comfort crying', answer: 0 }
+  ],
+  rationale: 'After <b>palate</b> repair, <b>nothing goes in the mouth</b> that could poke or strain the suture line: no pacifiers, spoons, straws, or toothbrushes. Fluids are given from the side of a cup as ordered. Side or abdomen positioning lets mouth secretions drain, and holding and cuddling reduce crying, which also protects the repair.',
+  tip: 'Palate: no poke.' },
+
+{ id: 's25pa27', cat: 'pa', lesson: 'pad-peds2', type: 'highlight', diff: 3, topic: 'VP shunt malfunction',
+  stem: 'A 10-month-old had a ventriculoperitoneal (VP) shunt placed for hydrocephalus 3 months ago. The parent brings the infant to the clinic. The nurse reviews the assessment. <b>Click to highlight the findings that require immediate follow-up.</b>',
+  segments: ['Vomited 3 times today, not related to feedings.', 'Anterior fontanel bulging and tense while the infant is upright and calm.', 'High-pitched cry; irritable when handled.', 'Head circumference up 1.5 cm since the visit 2 days ago.', 'Sleeping more than usual and hard to wake for feedings.', 'Temperature 98.9°F (37.2°C).', 'Skin over the shunt tract without redness or swelling.', 'Six wet diapers in the past 24 hours.'],
+  answer: [0, 1, 2, 3, 4],
+  rationale: 'Vomiting, a <b>bulging, tense fontanel</b>, a high-pitched cry, rapid head growth, and lethargy are signs of <b>rising intracranial pressure</b>, meaning the shunt may be blocked. This must be reported right away. A normal temperature and a clean shunt tract make infection less likely, and six wet diapers show adequate hydration.',
+  tip: 'Shunt + vomiting + bulging fontanel + lethargy = malfunction until proven otherwise.' },
+
+{ id: 's25pa28', cat: 'pa', lesson: 'pad-peds2', type: 'cloze', diff: 1, topic: 'Wilms tumor',
+  stem: 'While bathing her 3-year-old, a parent felt a firm, smooth, non-tender mass on one side of the child’s abdomen. <b>Complete the sentences.</b>',
+  text: 'The nurse recognizes that these findings suggest {{0}}. Until surgery, the nurse should {{1}}. The nurse should also monitor the child’s {{2}}.',
+  blanks: [
+    { options: ['Wilms tumor (nephroblastoma)', 'intussusception', 'pyloric stenosis', 'Hirschsprung disease'], answer: 0 },
+    { options: ['post a “no abdominal palpation” sign and handle the child gently', 'palpate the mass each shift to track its size', 'apply warm compresses to the abdomen'], answer: 0 },
+    { options: ['blood pressure', 'blood lead level', 'head circumference'], answer: 0 }
+  ],
+  rationale: 'A firm, smooth, non-tender flank mass in a child aged 2–5, often found during a bath, suggests <b>Wilms tumor</b>. Pressing on it can rupture the capsule and spread tumor cells, so <b>no one palpates the abdomen</b> and a sign is posted. The tumor can release renin, so BP is monitored.',
+  tip: 'Wilms: no touch.' },
+
+{ id: 's25pa29', cat: 'pa', lesson: 'pad-peds2', type: 'sata', diff: 3, topic: 'Febrile seizure and Reye teaching',
+  stem: 'A 2-year-old had a 1-minute generalized seizure at home during a fever from influenza and is now awake and playful. The nurse evaluates the parent’s understanding before discharge. Which statements indicate the teaching was <b>understood</b>? <b>Select all that apply.</b>',
+  options: ['“I’ll use acetaminophen, not aspirin, for her fever.”', '“I’ll give her Pepto-Bismol if her stomach is upset.”', '“If she has another seizure, I’ll lay her on her side and call 911 if it lasts more than 5 minutes.”', '“Giving fever medicine on a strict schedule will prevent her from having another seizure.”', '“I’ll put a spoon in her mouth so she doesn’t bite her tongue.”', '“I’ll time how long a seizure lasts.”'],
+  answer: [0, 2, 5],
+  why: ['Correct. Aspirin during a viral illness can cause Reye syndrome.', 'Bismuth subsalicylate is a salicylate and carries the same Reye risk.', 'Correct. Side-lying protects the airway; seizures over 5 minutes need emergency care.', 'Antipyretics improve comfort but do not prevent febrile seizures.', 'Nothing goes in the mouth during a seizure; it can injure the child or block the airway.', 'Correct. Timing guides when to call 911 and what to tell the provider.'],
+  rationale: 'Febrile seizures are usually brief and harmless. Parents should <b>place the child on the side, put nothing in the mouth, time the seizure, and call 911 if it lasts over 5 minutes</b> or the child has trouble breathing. Fever medicine is for comfort and does not prevent seizures. <b>No aspirin or other salicylates</b> (including bismuth subsalicylate) in children with a viral illness because of Reye syndrome.',
+  tip: 'Kids + virus + salicylate = Reye. Check the “stomach medicine.”' },
+
+{ id: 's25pa30', cat: 'pa', lesson: 'pad-peds2', type: 'mc', diff: 2, topic: 'After pyloromyotomy',
+  stem: 'A 5-week-old is on day 1 after pyloromyotomy for pyloric stenosis. Which finding should the nurse report to the provider <b>immediately</b>?',
+  options: ['A small spit-up after the second feeding', 'Green vomit and no wet diaper in the past 8 hours', 'A clean, dry incision with edges together', 'Eager sucking and crying when the feeding ends'],
+  answer: 1,
+  why: ['A small amount of vomiting in the first 24–48 hours is expected.', 'Correct. Bilious vomiting suggests an obstruction or complication, and no urine for 8 hours signals dehydration.', 'This is a normal, healing incision.', 'Hunger is expected; feeds are advanced slowly.'],
+  rationale: 'After pyloromyotomy, feeds start small and are advanced slowly, and a little spit-up early on is normal. <b>Bilious (green) vomiting</b> is never expected because it means bile is coming back from below the stomach, and no wet diaper in 6–8 hours means dehydration. Both need immediate follow-up.',
+  tip: 'Pyloric stenosis vomit is non-bilious; green vomit after surgery = report.' },
+
+/* ---------- psyd-personality ---------- */
+{ id: 's25psy1', cat: 'psy', lesson: 'psyd-personality', type: 'sata', diff: 2, topic: 'Antisocial personality disorder: plan',
+  stem: 'A 28-year-old client with antisocial personality disorder is admitted to an inpatient unit after an assault charge. On day 1 the client flatters staff, asks for “just one exception” to the phone rules, and borrows money from an older client with dementia. Which interventions should the nurse include in the plan of care? <b>Select all that apply.</b>',
+  options: ['Set clear unit rules with consequences decided by the team in advance', 'Share the written behavior plan with all staff, including assistive personnel', 'Allow extra phone time on days the client is polite to staff', 'Focus on the client’s behavior and its consequences rather than excuses', 'Monitor the client’s contact with vulnerable peers', 'Explain the reasons for each rule until the client agrees with it', 'Accept the client’s compliments to build rapport'],
+  answer: [0, 1, 3, 4],
+  why: ['Correct. Predictable, preset consequences limit manipulation.', 'Correct. Everyone must respond the same way so no one becomes the “exception.”', 'Granting exceptions rewards manipulation and confuses the team.', 'Correct. This builds responsibility for actions.', 'Correct. Clients with antisocial traits may exploit or intimidate vulnerable peers.', 'Long debates invite bargaining; limits are stated briefly without argument.', 'Flattery is a manipulation tactic; the nurse stays neutral.'],
+  rationale: 'Care for <b>antisocial personality disorder</b> rests on <b>firm, consistent limits</b> enforced by every staff member, with consequences set in advance and applied calmly every time. The nurse focuses on behavior, does not get charmed or drawn into debate, and protects other clients from exploitation. Exceptions for “good behavior” reward manipulation.',
+  tip: 'Cluster B: the consistent, rule-based answer is almost always right.' },
+
+{ id: 's25psy2', cat: 'psy', lesson: 'psyd-personality', type: 'matrix', diff: 1, topic: 'Approach by personality disorder',
+  stem: 'The nurse reviews care plans for clients with different personality disorders. For each intervention, indicate whether it is <b>appropriate</b> or <b>inappropriate</b>.',
+  cols: ['Appropriate', 'Inappropriate'],
+  rows: [
+    { text: 'Paranoid: offer sealed, packaged food and explain each procedure before doing it', answer: 0 },
+    { text: 'Dependent: choose the client’s clothes each morning to reduce anxiety', answer: 1 },
+    { text: 'Histrionic: respond matter-of-factly to flirting and praise non-attention-seeking behavior', answer: 0 },
+    { text: 'Schizoid: require the client to attend every group activity starting on day 1', answer: 1 },
+    { text: 'Obsessive-compulsive: involve the client in planning the daily schedule', answer: 0 },
+    { text: 'Narcissistic: argue with the client to correct claims of superiority', answer: 1 },
+    { text: 'Avoidant: praise small steps in social contact', answer: 0 }
+  ],
+  rationale: 'Remember “<b>Explain to A, Limit B, Encourage C</b>.” A suspicious (paranoid) client needs honesty and transparency; a schizoid client needs gradual, nonthreatening contact rather than forced groups. Histrionic and narcissistic clients need neutral limits without power struggles. A dependent client should make their own choices, an avoidant client needs warm encouragement, and a client with OCPD does better with some control over the schedule.',
+  tip: 'Weird (A), Wild (B), Worried (C).' },
+
+{ id: 's25psy3', cat: 'psy', lesson: 'psyd-personality', type: 'highlight', diff: 3, topic: 'Borderline PD: danger cues',
+  stem: 'A client with borderline personality disorder has been on the unit for 4 days. The nurse reviews the shift notes. <b>Click to highlight the findings that require immediate follow-up.</b>',
+  segments: ['Angry and yelling at staff when phone time ended.', 'Calls the day nurse “the only one who cares” and the night nurse “useless.”', 'Old, healed scars across both forearms.', 'New 4-cm gaping cut on the left wrist that is still bleeding.', 'Told a peer, “Nobody will miss me after tonight.”', 'Gave away her headphones and journal this afternoon.', 'Suddenly calm and smiling after a tearful, angry morning.', 'Attended the morning DBT skills group.'],
+  answer: [3, 4, 5, 6],
+  rationale: 'Anger at limits, splitting, and old scars are <b>expected</b> for this diagnosis and are handled with the care plan. A <b>new deep wound</b> needs treatment now, and a statement about not being missed, <b>giving away belongings</b>, and a <b>sudden calm after a crisis</b> can mean the client has made a suicide plan. The nurse assesses suicide risk immediately and increases observation. Attending DBT group is positive.',
+  tip: 'Expected behavior → care plan. Signs of a plan or a new serious wound → act now.' },
+
+{ id: 's25psy4', cat: 'psy', lesson: 'psyd-personality', type: 'cloze', diff: 2, topic: 'Limit-setting with antisocial PD',
+  stem: 'A client with antisocial personality disorder is found with another client’s snacks and says, “I only took them because he owes me for helping him.” <b>Complete the sentences.</b>',
+  text: 'The client is using the defense mechanism of {{0}}. The nurse’s best response is {{1}}. To manage this behavior, the team should {{2}}.',
+  blanks: [
+    { options: ['rationalization', 'splitting', 'projection', 'sublimation'], answer: 0 },
+    { options: ['“Taking another client’s things is against the unit rules. As the rules state, you will lose lounge time this evening.”', '“Why would you do something like that to him?”', '“Just give them back and I won’t report it this time.”'], answer: 0 },
+    { options: ['apply the same consequence every time, on every shift', 'let each nurse choose a consequence that fits the situation', 'discuss the rule with the client until the client agrees it is fair'], answer: 0 }
+  ],
+  rationale: '<b>Rationalization</b> is giving an acceptable-sounding excuse for unacceptable behavior, common in antisocial personality disorder. The nurse states the <b>limit and the preset consequence</b> calmly and briefly. Asking “why” invites more excuses, and a private deal is an exception that rewards manipulation. Consequences work only when every staff member applies them the same way.',
+  tip: 'State the limit, state the consequence, apply it every time, no debate.' },
+
+{ id: 's25psy5', cat: 'psy', lesson: 'psyd-personality', type: 'sata', diff: 3, topic: 'Borderline PD: evaluating safety teaching',
+  stem: 'A client with borderline personality disorder who was admitted after cutting her forearms is preparing for discharge. The nurse taught DBT skills and helped her write a safety plan. Which statements indicate the teaching was <b>effective</b>? <b>Select all that apply.</b>',
+  options: ['“When I feel the urge to cut, I’ll hold ice cubes and do my paced breathing.”', '“My safety plan lists my sister and the 988 crisis line.”', '“If I promise you I won’t hurt myself, I won’t need a safety plan.”', '“I’ll text you on your personal phone if things get bad.”', '“Before I act, I’ll try to name the feeling I’m having.”', '“If things get really bad, I’ll just wait until my next appointment.”', '“If my boyfriend leaves, I’ll keep calling him until he answers.”'],
+  answer: [0, 1, 4],
+  why: ['Correct. A distress-tolerance skill to ride out the urge safely.', 'Correct. A written safety plan with people to call and a crisis line.', 'No-harm promises are not a reliable safety measure.', 'Personal contact crosses professional boundaries.', 'Correct. Naming emotions is an emotion-regulation skill.', 'Crisis help is available any time (988); waiting is unsafe.', 'This is an impulsive, abandonment-driven behavior, not a coping skill.'],
+  rationale: 'Effective teaching shows up as <b>specific, safe skills</b>: distress tolerance (ice, cold water, paced breathing), emotion regulation (naming the feeling), and a <b>written safety plan</b> with contacts and the 988 crisis line. No-harm promises, personal contact with staff, waiting out a crisis, and frantic efforts to avoid abandonment show the teaching needs to be reinforced.',
+  tip: 'Safety plan, not a no-harm contract.' },
+
+{ id: 's25psy6', cat: 'psy', lesson: 'psyd-personality', type: 'mc', diff: 2, topic: 'Physical complaint in a “dramatic” client',
+  stem: 'A client with histrionic personality disorder clutches her chest and tells the nurse loudly, “I think I’m having a heart attack!” It is her third dramatic complaint today, and the AP says, “She just wants attention.” What should the nurse do <b>first</b>?',
+  options: ['Remind the client of the plan to limit attention for dramatic behavior', 'Take vital signs and perform a focused cardiac assessment', 'Ignore the complaint so attention-seeking is not reinforced', 'Give the PRN lorazepam to reduce her anxiety'],
+  answer: 1,
+  why: ['Limits manage behavior, but they never replace a physical assessment.', 'Correct. Every physical complaint is assessed before it is labeled attention-seeking.', 'Ignoring a possible cardiac event is unsafe.', 'Giving a sedative without assessing could mask a real problem; benzodiazepines are generally avoided in these clients.'],
+  rationale: 'Even when behavior is dramatic, a new physical complaint is <b>assessed every time</b>: vital signs and a focused assessment come first. If the findings are normal, the nurse responds matter-of-factly and follows the behavior plan. Labeling the complaint as attention-seeking without checking is a common and dangerous trap.',
+  tip: 'Manage the behavior with limits; assess the body every time.' }
+
+);
